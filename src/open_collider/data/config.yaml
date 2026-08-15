@@ -1,8 +1,8 @@
 generic_pipeline:
   # Models (Opus for domains where creativity matters, Sonnet for volume)
-  domain_model: "claude-opus-4-20250514"
-  generation_model: "claude-sonnet-4-20250514"
-  scoring_model: "claude-sonnet-4-20250514"
+  domain_model: "claude-opus-5"
+  generation_model: "claude-sonnet-5"
+  scoring_model: "claude-sonnet-5"
 
   # Strategies
   strategies:

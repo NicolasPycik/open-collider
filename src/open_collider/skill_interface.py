@@ -199,7 +199,7 @@ def prepare_idea_prompts(
     stratified = config.get("stratified_sampling", True)
     all_combos = sample_combos(text_ids, set_ids, n_combos, stratified=stratified)
 
-    model = config.get("generation_model", "claude-sonnet-4-20250514")
+    model = config.get("generation_model", "claude-sonnet-5")
 
     strategy_dir = iter_dir / f"strategy_{strategy_name}"
     strategy_dir.mkdir(parents=True, exist_ok=True)
@@ -277,7 +277,7 @@ def prepare_scoring_prompts(ideas: list[dict], project_dir: str, state: dict) ->
 
     batch_size = config.get("scoring_batch_size", BATCH_SIZE)
     batches = [global_ideas[i:i + batch_size] for i in range(0, len(global_ideas), batch_size)]
-    model = config.get("scoring_model", "claude-sonnet-4-20250514")
+    model = config.get("scoring_model", "claude-sonnet-5")
 
     prompts = []
     for batch_id, batch in enumerate(batches):

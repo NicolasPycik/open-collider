@@ -16,8 +16,13 @@ def parse_domain_response(response: str) -> str:
 
     Raises ValueError if YAML is invalid or missing 'sets' key.
     """
-    match = re.search(r"```ya?ml\s*\n(.*?)```", response, re.DOTALL)
+    # Tolère une clôture fermante absente (réponse tronquée ou modèle qui ne la ferme pas)
+    match = re.search(r"```ya?ml\s*\n(.*?)(?:```|\Z)", response, re.DOTALL)
     yaml_content = match.group(1) if match else response
+    # Filet : retire toute ligne de clôture ``` restée dans le texte
+    yaml_content = "\n".join(
+        line for line in yaml_content.splitlines() if not line.strip().startswith("```")
+    )
     try:
         bank = yaml.safe_load(yaml_content)
     except yaml.YAMLError as e:
@@ -36,7 +41,7 @@ class FreshStrategy:
                      config: dict) -> dict:
         n_sets = config.get("n_sets", 12)
         n_domains = config.get("n_domains_per_set", 5)
-        model = config.get("domain_model", "claude-opus-4-20250514")
+        model = config.get("domain_model", "claude-opus-5")
         brief_json = json.dumps(brief, ensure_ascii=False, indent=2)
 
         exclusion_text = ""

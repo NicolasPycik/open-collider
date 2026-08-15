@@ -21,7 +21,7 @@ class DeepenStrategy:
             return None
 
         n_domains = config.get("n_domains_per_set", 5)
-        model = config.get("domain_model", "claude-opus-4-20250514")
+        model = config.get("domain_model", "claude-opus-5")
         brief_json = json.dumps(brief, ensure_ascii=False, indent=2)
 
         families_text = ""
