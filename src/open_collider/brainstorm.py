@@ -186,7 +186,7 @@ class BrainstormOrchestrator:
                             model=model,
                             prompt=prompt,
                             temperature=0.9,
-                            max_tokens=4000,
+                            max_tokens=20000,
                         )
                         ideas = parse_idea_response(combo_info, response)
                         logger.info("Combo %s: %d ideas", combo_id, len(ideas))
@@ -221,7 +221,7 @@ class BrainstormOrchestrator:
                         model=batch_info["model"],
                         prompt=batch_info["prompt"],
                         temperature=0.1,
-                        max_tokens=8000,
+                        max_tokens=20000,
                     )
                     scored = parse_scoring_response(batch_info, response, config)
                     logger.info(
